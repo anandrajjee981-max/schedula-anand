@@ -2,7 +2,7 @@ import { Controller, Body, Post, HttpCode, HttpStatus, Res } from '@nestjs/commo
 import { AuthService } from './auth.service';
 import { CreateRegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
-import { Response } from 'express';
+import type { Response } from 'express';
 
 @Controller('auth')
 export class AuthController {

@@ -6,6 +6,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Authmiddleare } from './auth/auth,middleware';
 import { DoctorModule } from './doctor/doctor.module';
+import { DoctorController } from './doctor/doctor.controller';
+import { DoctorService } from './doctor/doctor.service';
+import { PatientModule } from './patient/patient.module';
 
 @Module({
   imports: [
@@ -23,11 +26,13 @@ import { DoctorModule } from './doctor/doctor.module';
         password: configService.get<string>('DATABASE_PASSWORD'),
         database: configService.get<string>('DATABASE_NAME'),
         autoLoadEntities: true,
-        synchronize: true
+       
+        synchronize: true,
       }),
     }),
     AuthModule,
     DoctorModule,
+    PatientModule,
   ],
   controllers: [AppController],
   providers: [AppService],
@@ -37,8 +42,8 @@ configure(consumer:MiddlewareConsumer){
   consumer
   .apply(Authmiddleare)
   .exclude(
-    {path:'/api/register',method:RequestMethod.POST},
-    {path:'/api/login',method:RequestMethod.POST},
+    {path:'auth/register',method:RequestMethod.POST},
+    {path:'auth/login',method:RequestMethod.POST},
 
   )
   .forRoutes("*")

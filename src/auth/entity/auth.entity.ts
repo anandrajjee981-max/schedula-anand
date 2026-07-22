@@ -4,8 +4,10 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToOne,
 } from 'typeorm';
-
+import { DoctorProfile } from 'src/doctor/entity/doctor.entity';
+import { PatientProfile } from 'src/patient/entity/patient.entity'; // Agar patient entity ready hai
 
 export enum UserRole {
   DOCTOR = 'doctor',
@@ -32,6 +34,14 @@ export class User {
     default: UserRole.DOCTOR,
   })
   role: UserRole;
+
+  // 1. Doctor Profile Reverse Relation
+  @OneToOne(() => DoctorProfile, (doctor) => doctor.user)
+  doctorProfile?: DoctorProfile;
+
+  // 2. Patient Profile Reverse Relation
+  @OneToOne(() => PatientProfile, (patient) => patient.user)
+  patientProfile?: PatientProfile;
 
   @CreateDateColumn()
   createdAt: Date;

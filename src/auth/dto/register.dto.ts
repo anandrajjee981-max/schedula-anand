@@ -1,4 +1,5 @@
-import { IsString ,IsEmail, MinLength } from "class-validator";
+import { IsString, IsEmail, MinLength, IsEnum, IsOptional } from "class-validator";
+import { UserRole } from "../entity/auth.entity";
 
 export class CreateRegisterDto {
   @IsString()
@@ -10,6 +11,10 @@ export class CreateRegisterDto {
   @IsString()
   @MinLength(8)
   password!: string;
+
+  @IsEnum(UserRole)
+  @IsOptional()
+  role?: UserRole;
 }
 
 
