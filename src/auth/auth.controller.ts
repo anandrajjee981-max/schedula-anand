@@ -2,6 +2,8 @@ import { Controller, Body, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { CreateRegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { Res } from '@nestjs/common';
+import { Response } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -13,7 +15,8 @@ export class AuthController {
   }
 
   @Post('login')
-  async login(@Body() loginDto: LoginDto) {
-    return this.authService.login(loginDto);
-  }
+async login(
+  @Body() loginDto: LoginDto,
+  @Res({ passthrough: true }) response: Response,
+)
 }
