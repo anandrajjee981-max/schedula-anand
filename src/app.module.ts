@@ -1,9 +1,11 @@
-import { Module } from '@nestjs/common';
+import { Module,MiddlewareConsumer, RequestMethod } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { Authmiddleare } from './auth/auth,middleware';
+import { DoctorModule } from './doctor/doctor.module';
 
 @Module({
   imports: [
@@ -25,8 +27,21 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       }),
     }),
     AuthModule,
+    DoctorModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule {
+configure(consumer:MiddlewareConsumer){
+  consumer
+  .apply(Authmiddleare)
+  .exclude(
+    {path:'/api/register',method:RequestMethod.POST},
+    {path:'/api/login',method:RequestMethod.POST},
+
+  )
+  .forRoutes("*")
+}
+
+}
