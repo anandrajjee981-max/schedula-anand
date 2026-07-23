@@ -38,7 +38,7 @@ export class PatientController {
     return this.patientService.updateProfile(user.id, profileDto);
   }
 
-  // 👈 4. Patient filters/searches all available doctors
+  //  4. Patient filters/searches all available doctors
   @Get('doctors')
   async getAllDoctors() {
     return this.doctorService.findAllDoctors();
