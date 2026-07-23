@@ -27,7 +27,7 @@ import { PatientModule } from './patient/patient.module';
         database: configService.get<string>('DATABASE_NAME'),
         autoLoadEntities: true,
        
-        synchronize: true,
+        synchronize: false,
       }),
     }),
     AuthModule,

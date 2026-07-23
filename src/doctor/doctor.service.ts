@@ -43,4 +43,22 @@ export class DoctorService {
     Object.assign(profile, dto);
     return await this.doctorRepo.save(profile);
   }
+  async findAllDoctors(): Promise<DoctorProfile[]> {
+    return this.doctorRepo.find({
+  relations: {
+      user: true, 
+    },
+      select: {
+        id: true,
+        fullName: true,
+        specialization: true,
+        experienceYears: true,
+        qualification: true,
+        consultationFee: true,
+        availability: true,
+        bio: true,
+        createdAt: true,
+      },
+    });
+  }
 }
